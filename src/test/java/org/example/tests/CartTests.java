@@ -2,6 +2,7 @@ package org.example.tests;
 
 import org.example.pages.LoginPage;
 import org.example.pages.ProductPage;
+import org.example.utils.ConfigReader;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
@@ -18,7 +19,7 @@ public class CartTests {
         driver = new ChromeDriver();
         LoginPage loginPage = new LoginPage(driver);
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(ConfigReader.get("username"), ConfigReader.get("password"));
         productpage = new ProductPage(driver);
     }
 

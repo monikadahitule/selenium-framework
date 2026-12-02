@@ -1,6 +1,7 @@
 package org.example.tests;
 
 import org.example.pages.LoginPage;
+import org.example.utils.ConfigReader;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.Assert;
@@ -28,7 +29,7 @@ public class LoginTests {
     @Test
     public void validLoginOpensProductsPage() {
         // 1. type the username and password, click the login button
-        loginPage.login("standard_user","secret_sauce");
+        loginPage.login(ConfigReader.get("username"),ConfigReader.get("password"));
         // 2. check the URL
         Assert.assertEquals(driver.getCurrentUrl(),"https://www.saucedemo.com/inventory.html");
     }

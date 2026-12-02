@@ -1,5 +1,6 @@
 package org.example.pages;
 
+import org.example.utils.ConfigReader;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -16,9 +17,7 @@ public class LoginPage {
     }
 
     public void open() {
-
-        driver.get("https://www.saucedemo.com/");
-
+        driver.get(ConfigReader.get("baseUrl"));
     }
 
     public void login(String username, String password) {
