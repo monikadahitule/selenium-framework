@@ -33,5 +33,6 @@ public class LoginTests extends BaseTest {
     public void lockedOutUserShowsError() {
         loginPage.login("locked_out_user", "secret_sauce");
         String errorText = loginPage.getErrorMessage();
+        Assert.assertTrue(errorText.contains("locked out"),"Error should say locked out but it was" + errorText);
     }
 }
