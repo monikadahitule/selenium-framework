@@ -15,6 +15,7 @@ public class ProductPage {
     public ProductPage(WebDriver driver){
         this.driver = driver;
     }
+
     public List<String> getProductNames(){
         List<String> nameList = driver.findElements(productNames).stream().map(WebElement::getText).toList();
         return nameList;
@@ -24,6 +25,12 @@ public class ProductPage {
         driver.findElement(By.id(productId)).click();
 
     }
+
+    public void removeFromCart(String productName){
+        String productId = "remove-" + productName.toLowerCase().replace(" ","-");
+        driver.findElement(By.id(productId)).click();
+    }
+
     public  int getCartCount(){
         List<WebElement> badges = driver.findElements(cartBadge);
         if(badges.isEmpty()){
