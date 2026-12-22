@@ -3,7 +3,9 @@ package org.example.steps;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
+import org.example.pages.CartPage;
 import org.example.pages.LoginPage;
+import org.example.pages.ProductPage;
 import org.example.utils.DriverFactory;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
@@ -18,6 +20,8 @@ public class Hooks {
     public void setUp(){
         context.driver = DriverFactory.createDriver();
         context.loginPage = new LoginPage(context.driver);
+        context.productPage = new ProductPage(context.driver);
+        context.cartPage = new CartPage(context.driver);
     }
     @After
     public void tearDown(Scenario scenario){
