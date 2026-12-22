@@ -6,6 +6,7 @@ import org.example.utils.ConfigReader;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+/* product page and cart page scenarios */
 
 public class CartTests extends  BaseTest{
     private ProductPage productpage;
